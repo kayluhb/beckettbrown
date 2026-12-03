@@ -1,0 +1,7 @@
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
+overrides:
+  browserslist@<=4.28.6: '>=4.28.7'
+  source-map-js@>=1.0.0 <1.2.2: '>=1.2.2'
+  ws@>=8.0.0 <8.23.0: '>=8.23.0'
