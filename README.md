@@ -1,6 +1,6 @@
-# Welcome to React Router v7 + Cloudflare Workers
+# Welcome to React Router v8 + Cloudflare Workers
 
-- 📖 [React Router v7 docs](https://reactrouter.com/dev/guides)
+- 📖 [React Router docs](https://reactrouter.com/dev/guides)
 
 ## Development
 

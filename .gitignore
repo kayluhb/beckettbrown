@@ -1,8 +1,7 @@
 node_modules/
 
 /.cloudflare
-/build
-.env
+.env*
 .dev.vars*
 .DS_Store
 coverage/

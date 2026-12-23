@@ -1,8 +1,9 @@
 import { defineConfig } from 'cf/config'
 
 /**
- * Static assets are the Vite client build (`build/client`); the Cloudflare Vite
- * plugin selects them, so there is no `assets.directory` field.
+ * Static assets are the Vite client build. The Cloudflare Vite plugin writes
+ * them to `.cloudflare/output` and selects them, so there is no
+ * `assets.directory` field.
  */
 export default defineConfig({
   worker: {
