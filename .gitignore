@@ -1,8 +1,7 @@
 node_modules/
 
-/.wrangler
-/build
-.env
-.dev.vars
+/.cloudflare
+.env*
+.dev.vars*
 .DS_Store
 coverage/

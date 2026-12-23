@@ -1,33 +1,14 @@
-import { createRequestHandler, type ServerBuild } from 'react-router'
-import * as build from './build/server'
-import { getLoadContext } from './load-context'
+import { createRequestHandler } from 'react-router'
 
-const requestHandler = createRequestHandler(build as unknown as ServerBuild)
+const requestHandler = createRequestHandler(
+  () => import('virtual:react-router/server-build'),
+  import.meta.env.MODE,
+)
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request) {
     try {
-      const loadContext = getLoadContext({
-        request,
-        context: {
-          cloudflare: {
-            // This object matches the return value from Wrangler's
-            // `getPlatformProxy` used during development via Remix's
-            // `cloudflareDevProxyVitePlugin`:
-            // https://developers.cloudflare.com/workers/wrangler/api/#getplatformproxy
-            // @ts-expect-error
-            cf: request.cf,
-            ctx: {
-              waitUntil: ctx.waitUntil.bind(ctx),
-              passThroughOnException: ctx.passThroughOnException.bind(ctx),
-              props: ctx.props,
-            },
-            caches,
-            env,
-          },
-        },
-      })
-      return await requestHandler(request, loadContext)
+      return await requestHandler(request)
     } catch (error) {
       console.log(error)
       return new Response('An unexpected error occurred', { status: 500 })
