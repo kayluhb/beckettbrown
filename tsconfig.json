@@ -1,7 +1,7 @@
 {
   "include": [
-    "worker-configuration.d.ts",
-    "env.d.ts",
+    ".cloudflare/types/index.d.ts",
+    ".react-router/types/**/*",
     "**/*.ts",
     "**/*.tsx",
     "**/.server/**/*.ts",
@@ -13,7 +13,6 @@
     "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "types": [
       "@react-router/cloudflare",
-      "@cloudflare/workers-types",
       "vite/client"
     ],
     "isolatedModules": true,
@@ -28,11 +27,12 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "baseUrl": ".",
+    "rootDirs": [".", "./.react-router/types"],
     "paths": {
       "~/*": ["./app/*"]
     },
 
-    // Remix takes care of building everything in `remix build`.
+    // Vite builds everything through `cf build`.
     "noEmit": true
   }
 }

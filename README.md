@@ -10,7 +10,7 @@ Run the dev server:
 pnpm run dev
 ```
 
-To run Wrangler:
+To run the production build in the local Workers runtime:
 
 ```sh
 pnpm run build
@@ -19,19 +19,19 @@ pnpm start
 
 ## Typegen
 
-Generate types for your Cloudflare bindings in `wrangler.toml`:
+Generate types for your Cloudflare bindings in `cloudflare.config.ts`:
 
 ```sh
 pnpm run typegen
 ```
 
-You will need to rerun typegen whenever you make changes to `wrangler.toml`.
+`pnpm run dev`, `pnpm run build` and `pnpm run typecheck` also generate these types, in `.cloudflare/types`.
 
 ## Deployment
 
 If you don't already have an account, then [create a cloudflare account here](https://dash.cloudflare.com/sign-up) and after verifying your email address with Cloudflare, go to your dashboard and set up your free custom Cloudflare Workers subdomain.
 
-Once that's done, you should be able to deploy your app:
+The Worker is configured in `cloudflare.config.ts` and uses the [`cf` CLI](https://developers.cloudflare.com/cf/). Run `pnpm exec cf auth login` once. Then build and deploy your app:
 
 ```sh
 pnpm run deploy
